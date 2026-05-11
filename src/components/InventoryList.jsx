@@ -5,24 +5,29 @@ export default function InventoryList() {
 
   return (
     <div>
-      <h2>Daftar Barang</h2>
+      <h2 className="text-lg font-semibold mb-3">Daftar Barang</h2>
 
-      <table border="1" cellPadding="10">
-        <thead>
-          <tr>
-            <th>Nama Barang</th>
-            <th>Kuantitas</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((item) => (
-            <tr key={item.id}>
-              <td>{item.name}</td>
-              <td>{item.quantity}</td>
+      {items.length === 0 ? (
+        <p className="text-gray-500 text-sm">Belum ada data</p>
+      ) : (
+        <table className="w-full border rounded-lg overflow-hidden">
+          <thead className="bg-green-500 text-white">
+            <tr>
+              <th className="p-2 text-left">Nama Barang</th>
+              <th className="p-2 text-left">Kuantitas</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {items.map((item) => (
+              <tr key={item.id} className="border-t hover:bg-gray-50">
+                <td className="p-2">{item.name}</td>
+                <td className="p-2">{item.quantity}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 }

@@ -24,12 +24,13 @@ export default function InventoryForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Tambah Barang</h2>
+    <form onSubmit={handleSubmit} className="mb-6 space-y-3">
+      <h2 className="text-lg font-semibold">Tambah Barang</h2>
 
       <input
         type="text"
         placeholder="Nama Barang"
+        className="w-full border rounded-lg p-2"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -37,11 +38,14 @@ export default function InventoryForm() {
       <input
         type="number"
         placeholder="Kuantitas"
+        className="w-full border rounded-lg p-2"
         value={quantity}
         onChange={(e) => setQuantity(e.target.value)}
       />
 
-      <button type="submit">Tambah</button>
+      <button className="w-full bg-green-500 text-white py-2 rounded-lg">
+        Tambah
+      </button>
     </form>
   );
 }
